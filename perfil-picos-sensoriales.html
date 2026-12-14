@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-zoom">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <!-- Vista previa al compartir el enlace (WhatsApp, Telegram, redes) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Singular Club">
@@ -519,8 +519,8 @@ footer{padding-top:24px}
   .likert button{font-size:16px}
 }
 
-/* Zoom bloqueado durante el test: sin pellizco ni doble toque */
-html.sin-zoom,html.sin-zoom body{touch-action:pan-y}
+/* Zoom bloqueado en todo el recurso: sin pellizco ni doble toque */
+html.sin-zoom,html.sin-zoom body{touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.sin-zoom *{touch-action:pan-y}
 
 [hidden]{display:none !important}
@@ -621,25 +621,17 @@ html.sin-zoom *{touch-action:pan-y}
 document.body.classList.add('js-on');
 
 /* ============================================================
-   ZOOM · bloqueado solo mientras se responde el test
-   El viewport cubre Android y la mayoría de navegadores. Los eventos
-   gesture* y los toques con dos dedos cubren Safari de iPhone, que
-   ignora user-scalable=no. En portada y resultados el zoom vuelve.
+   ZOOM · bloqueado en todo el recurso desde que carga
+   · El viewport fijo cubre Android y el navegador de WhatsApp
+   · touch-action: pan-y (CSS) quita el pellizco y el doble toque
+   · gesture* y touchmove cubren Safari de iPhone, que ignora el viewport
    ============================================================ */
-const VIEWPORT_NORMAL = 'width=device-width, initial-scale=1.0';
-const VIEWPORT_FIJO = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
-let zoomBloqueado = false;
-function bloquearZoom(si) {
-  zoomBloqueado = si;
-  const vp = document.querySelector('meta[name="viewport"]');
-  if (vp) vp.setAttribute('content', si ? VIEWPORT_FIJO : VIEWPORT_NORMAL);
-  document.documentElement.classList.toggle('sin-zoom', si);
-}
+function bloquearZoom() {}
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
-  document.addEventListener(ev, e => { if (zoomBloqueado) e.preventDefault(); }, { passive: false });
+  document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 });
 document.addEventListener('touchmove', e => {
-  if (zoomBloqueado && e.touches && e.touches.length > 1) e.preventDefault();
+  if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) e.preventDefault();
 }, { passive: false });
 /* ============================================================
    CONFIG · Singular Club
