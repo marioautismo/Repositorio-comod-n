@@ -3,6 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Vista previa al compartir el enlace (WhatsApp, Telegram, redes) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Singular Club">
+<meta property="og:title" content="Tu perfil de picos sensoriales">
+<meta property="og:description" content="Ocho canales, dos direcciones. Descubre qué señales te llegan amplificadas y cuáles sales a buscar.">
+<meta property="og:url" content="https://marioautismo.github.io/Repositorio-comod-n/perfil-picos-sensoriales.html">
+<meta property="og:image" content="https://marioautismo.github.io/Repositorio-comod-n/perfil-picos-sensoriales-portada.jpg">
+<meta property="og:image:secure_url" content="https://marioautismo.github.io/Repositorio-comod-n/perfil-picos-sensoriales-portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tu perfil de picos sensoriales, test de Singular Club">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <title>Tu perfil de picos sensoriales · Singular Club</title>
 <meta name="description" content="Test de 32 afirmaciones que dibuja tu perfil sensorial en ocho canales y dos direcciones, hipersensibilidad e hiposensibilidad.">
@@ -506,6 +519,10 @@ footer{padding-top:24px}
   .likert button{font-size:16px}
 }
 
+/* Zoom bloqueado durante el test: sin pellizco ni doble toque */
+html.sin-zoom,html.sin-zoom body{touch-action:pan-y}
+html.sin-zoom *{touch-action:pan-y}
+
 [hidden]{display:none !important}
 
 @media (prefers-reduced-motion:reduce){
@@ -602,6 +619,28 @@ footer{padding-top:24px}
 
 <script>
 document.body.classList.add('js-on');
+
+/* ============================================================
+   ZOOM · bloqueado solo mientras se responde el test
+   El viewport cubre Android y la mayoría de navegadores. Los eventos
+   gesture* y los toques con dos dedos cubren Safari de iPhone, que
+   ignora user-scalable=no. En portada y resultados el zoom vuelve.
+   ============================================================ */
+const VIEWPORT_NORMAL = 'width=device-width, initial-scale=1.0';
+const VIEWPORT_FIJO = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+let zoomBloqueado = false;
+function bloquearZoom(si) {
+  zoomBloqueado = si;
+  const vp = document.querySelector('meta[name="viewport"]');
+  if (vp) vp.setAttribute('content', si ? VIEWPORT_FIJO : VIEWPORT_NORMAL);
+  document.documentElement.classList.toggle('sin-zoom', si);
+}
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
+  document.addEventListener(ev, e => { if (zoomBloqueado) e.preventDefault(); }, { passive: false });
+});
+document.addEventListener('touchmove', e => {
+  if (zoomBloqueado && e.touches && e.touches.length > 1) e.preventDefault();
+}, { passive: false });
 /* ============================================================
    CONFIG · Singular Club
    ============================================================ */
@@ -884,6 +923,7 @@ document.getElementById('btn-empezar').addEventListener('click', () => {
   secIntro.hidden = true;
   heroEl.hidden = true;
   secTest.hidden = false;
+  bloquearZoom(true);
   renderPregunta();
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
@@ -893,6 +933,7 @@ document.getElementById('btn-repetir').addEventListener('click', () => {
   idx = 0;
   secRes.hidden = true;
   secTest.hidden = false;
+  bloquearZoom(true);
   renderPregunta();
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
@@ -980,6 +1021,7 @@ function calcular() {
 function terminar() {
   const scores = calcular();
   secTest.hidden = true;
+  bloquearZoom(false);
   secRes.hidden = false;
   renderResultados(scores);
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
