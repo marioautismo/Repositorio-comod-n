@@ -2353,7 +2353,9 @@ function tS(c){return RAIZ+c+"/s"}function tH(c){return RAIZ+c+"/h"}
 function nid(){return"j"+azar(4e9).toString(36)+Date.now().toString(36).slice(-4)}
 function guarda(){if(!S||demo)return;ls.set("sala",{id:yo.id,name:yo.name,code:S.code,anfi:anfi,S:anfi?S:null,votos:anfi?votos:null,ts:Date.now()})}
 function emite(){S.ts=Date.now();red.pub(tS(S.code),S,true);guarda();pinta()}
-function conecta(f){if(red)red.cierra();red=demo?new RedDemo(f):new Red(BROKER,f,llega,function(ok){barra.hidden=ok||pant==="casa"||pant==="espera"})}
+var lista=null;
+function prepara(){if(!lista){var L={f:function(){},m:function(){},e:function(){}};L.red=new Red(BROKER,function(){L.f()},function(t,m){L.m(t,m)},function(o){L.e(o)});lista=L}}
+function conecta(f){if(red)red.cierra();if(demo){red=new RedDemo(f);return}prepara();var L=lista;lista=null;red=L.red;L.m=llega;L.e=function(ok){barra.hidden=ok||pant==="casa"||pant==="espera"};L.f=f;if(red.lista())f()}
 function vigila(){try{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request("screen").then(function(w){wake=w},function(){})}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(S)vigila()});
 
@@ -2393,7 +2395,7 @@ function elegir(){S.phase="pick";elige=sigue();emite()}
 function otra(){var viejo=S.code,gente=S.players,c=nuevoCodigo();red.pub(tS(viejo),{code:viejo,players:[],log:[],phase:"end",next:c,ts:Date.now()},true);var r=red;setTimeout(function(){r.pub(tS(viejo),null,true)},60000);
  votos={};S={v:1,code:c,host:yo.id,phase:"lobby",n:0,round:S.round+1,players:[gente.filter(function(p){return p.id===yo.id})[0]],voted:[],votes:{},avg:0,log:[]};red.sub(tH(c));emite()}
 function sal(){if(red&&S){if(anfi)red.pub(tS(S.code),null,true);else red.pub(tH(S.code),{t:"bye",id:yo.id})}casa("")}
-function casa(m){musica(false);clearTimeout(tBusca);clearTimeout(tReveal);if(red){red.cierra();red=null}S=null;anfi=false;demo=false;votos={};vRonda=-1;pant="casa";aviso=m||"";ls.set("sala",null);barra.hidden=true;try{wake&&wake.release()}catch(e){}pinta()}
+function casa(m){musica(false);clearTimeout(tBusca);clearTimeout(tReveal);if(red){red.cierra();red=null}S=null;anfi=false;demo=false;votos={};vRonda=-1;pant="casa";aviso=m||"";prepara();ls.set("sala",null);barra.hidden=true;try{wake&&wake.release()}catch(e){}pinta()}
 
 /* ---------- Sonido ---------- */
 // Música original, sintetizada en el móvil: escala pentatónica, cuerda pulsada, flauta y caja china
@@ -2517,5 +2519,5 @@ function diploma(m,mejor){var W=1080,H=1350,c=document.createElement("canvas"),x
 if(!document.title)document.title="El Chistómetro digital";
 if(!document.querySelector("meta[name=robots]")){var mr=document.createElement("meta");mr.name="robots";mr.content="noindex";document.head.appendChild(mr)} // quitar al publicar
 window.addEventListener("hashchange",function(){if(pant==="casa"){clave="";pinta()}});
-pinta();
+pinta();prepara();
 })();
