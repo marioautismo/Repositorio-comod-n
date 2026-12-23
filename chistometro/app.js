@@ -2360,7 +2360,7 @@ document.addEventListener("visibilitychange",function(){if(S)vigila()});
 function crea(){if(quiere!==false)musica(true);yo.id=nid();anfi=true;votos={};var c=nuevoCodigo();pant="espera";aviso="";pinta();
  var hecho=false;conecta(function(){if(hecho){red.pub(tS(S.code),S,true);return}hecho=true;S={v:1,code:c,host:yo.id,phase:"lobby",n:0,round:0,players:[{id:yo.id,name:yo.name,a:yo.a}],voted:[],votes:{},avg:0,log:[]};pant="sala";red.sub(tH(c));vigila();emite()});
  limite("No hemos podido conectar. Comprueba la conexión a internet y vuelve a intentarlo.")}
-function entra(c,id){if(quiere===true&&!anfi)musica(true);yo.id=id||nid();anfi=false;S=null;pant="espera";aviso="";pinta();intento=c;conecta(function(){red.sub(tS(c));hola()});
+function entra(c,id){if(quiere===true&&!anfi)musica(true);yo.id=id||nid();anfi=false;S=null;intento=c;pant="espera";aviso="";pinta();conecta(function(){red.sub(tS(c));hola()});
  limite("No encontramos la sala "+c+". Comprueba el código con quien la ha creado.")}
 function limite(m){clearTimeout(tBusca);tBusca=setTimeout(function(){if(pant==="espera"){casa(m)}},9000)}
 function hola(){red.pub(tH(S?S.code:intento),{t:"hi",id:yo.id,name:yo.name,a:yo.a})}
@@ -2514,6 +2514,8 @@ function diploma(m,mejor){var W=1080,H=1350,c=document.createElement("canvas"),x
   var h=400,b=1235;x.drawImage(I.wong,90,b-h,h*I.wong.width/I.wong.height,h);x.drawImage(I.chang,W-90-h*I.chang.width/I.chang.height,b-h,h*I.chang.width/I.chang.height,h);x.drawImage(I.av,W/2-120,775,240,240);x.lineWidth=8;x.strokeStyle="#F2B01E";x.beginPath();x.arc(W/2,895,122,0,7);x.stroke();x.fillStyle="#C4201E";x.fillRect(80,b-4,W-160,62);t("«El Chistómetro del Maestro Chang» · En Amazon",b+40,'700 36px "Fira C"',"#fff");
   c.toBlob(function(bl){var f=new File([bl],"diploma-chistometro.png",{type:"image/png"});function baja(){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
    if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia("(pointer:coarse)").matches)navigator.share({files:[f]}).catch(function(e){if(e.name!=="AbortError")baja()});else baja()},"image/png")}}
+if(!document.title)document.title="El Chistómetro digital";
+if(!document.querySelector("meta[name=robots]")){var mr=document.createElement("meta");mr.name="robots";mr.content="noindex";document.head.appendChild(mr)} // quitar al publicar
 window.addEventListener("hashchange",function(){if(pant==="casa"){clave="";pinta()}});
 pinta();
 })();
