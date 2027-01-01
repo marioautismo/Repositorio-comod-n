@@ -21,7 +21,8 @@ h1,h2,p,ul,ol,fieldset,legend{margin:0;padding:0;border:0}ul,ol{list-style:none}
 h2{font:600 1.05rem/1.3 var(--texto)}
 a{color:inherit}
 :focus-visible{outline:2.5px solid var(--nieve);outline-offset:3px}
-.frio{--c:var(--frio);--f:#17384D;--b:#2A6C92}.templado{--c:var(--templado);--f:#3B3420;--b:#85671F}.caliente{--c:var(--caliente);--f:#472B18;--b:#A9541D}.ardiendo{--c:var(--ardiendo);--f:#4C1D2B;--b:#BC3340}.acierto{--c:var(--bien);--f:#1F4D3C;--b:#1F7A55}
+/* Cada nivel: --c texto, --f carril, --b1 → --b relleno, --e brillo de la punta */
+.frio{--c:var(--frio);--f:#0F2C50;--b1:#0E4A9E;--b:#1873C4;--e:#7FDBFF}.templado{--c:#D9B3FF;--f:#2E1D55;--b1:#5A2BA8;--b:#9340D6;--e:#E3B8FF}.caliente{--c:var(--caliente);--f:#4A1B12;--b1:#B02A10;--b:#CB4A00;--e:#FFB54A}.ardiendo{--c:var(--ardiendo);--f:#4E1030;--b1:#B3105A;--b:#E0213A;--e:#FFD45E}.acierto{--c:var(--bien);--f:#0F4236;--b1:#0C6B52;--b:#12805A;--e:#A6F5CB}
 .ayuda{color:var(--bruma);font-size:.92rem}
 .vacio{color:var(--bruma);font-size:.97rem;max-width:36ch;padding:4px 0}
 .panel{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--linea);border-radius:26px}
@@ -49,13 +50,14 @@ input:focus{border-color:var(--templado);outline:none}
 /* Palabras: el color dice el nivel y lo llena que está la fila dice lo cerca que está */
 .palabras{display:grid;gap:6px}
 .palabras li,.ultima .fila{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:center;gap:12px;min-height:46px;padding:4px 15px;border-radius:14px;background:var(--f)}
-.palabras li::before,.ultima .fila::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);z-index:-1;background:var(--b);border-radius:14px;transition:width .5s}
+.palabras li::before,.ultima .fila::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);z-index:-1;background:linear-gradient(90deg,var(--b1),var(--b));border-radius:14px;box-shadow:inset -9px 0 12px -8px var(--e),0 0 30px 3px color-mix(in srgb,var(--b) 75%,transparent);transition:width .5s}
 .palabras .p,.ultima .p{font:500 1.3rem/1.2 var(--titulo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .palabras .q{display:flex;justify-content:flex-end;align-items:center;gap:6px;min-width:0;font-size:.92rem;white-space:nowrap}
 .palabras .q>span{overflow:hidden;text-overflow:ellipsis}
 .tu{flex:none;font-weight:700;font-size:.86rem;line-height:1;color:#0C1B27;background:var(--nieve);border-radius:99px;padding:5px 10px}
 .palabras .n,.ultima .n{min-width:2.1em;text-align:right;font:700 1.16rem/1 var(--dato);font-variant-numeric:tabular-nums}
 .palabras .n.letra{font:700 .97rem/1 var(--texto)}
+.palabras li,.ultima .fila{text-shadow:0 0 5px var(--f),0 0 2px var(--f)}.palabras .tu{text-shadow:none}
 .palabras li.esta::after{content:'';position:absolute;inset:0;border:2.5px solid var(--nieve);border-radius:14px;pointer-events:none}
 .palabras li.recien{animation:recien 1.5s ease-out}
 @keyframes recien{from{filter:brightness(1.7)}}
