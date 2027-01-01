@@ -1,0 +1,15 @@
+# Para Render (https://render.com). Va en la raíz del repositorio.
+services:
+  - type: web
+    name: frio-o-caliente
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: frio-o-caliente
+    buildCommand: node --check servidor.js
+    startCommand: node servidor.js
+    healthCheckPath: /api/salud
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A1722">
+<title>Frío o caliente · Singular Club</title>
+<meta name="description" content="Adivina la palabra secreta en grupo. Cada palabra te dice si estás frío o caliente por el significado.">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-fase="inicio">
+<div class="ambiente" aria-hidden="true"><i class="a-frio"></i><i class="a-calor"></i></div>
+
+<main id="inicio" class="inicio">
+  <div class="portada">
+    <p class="casa">Singular Club</p>
+    <h1><span>Frío</span> <em>o</em> <span>caliente</span></h1>
+    <p class="entradilla">Hay una palabra secreta. Escribe la que se te ocurra y el juego te dice si te acercas, por el significado y no por las letras.</p>
+  </div>
+
+  <div class="entrada">
+    <p class="nota" id="nota-inicio" role="status" hidden></p>
+    <form id="f-entrar" class="panel">
+      <label>Código de la sala
+        <input id="codigo" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" class="codigo" required></label>
+      <label>Tu apodo
+        <input id="apodo" maxlength="18" autocomplete="off" aria-describedby="ayuda-apodo" required></label>
+      <p class="ayuda" id="ayuda-apodo">Lo ve toda la sala. Mejor no pongas tu nombre completo.</p>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+    <form id="f-crear" class="crear">
+      <span>¿Organizas la partida?</span>
+      <button class="boton hueco mini" type="submit">Crear una sala</button>
+    </form>
+  </div>
+
+  <section class="ejemplo" aria-labelledby="t-ejemplo">
+    <h2 id="t-ejemplo">Si la palabra secreta fuera «playa»</h2>
+    <ul class="palabras">
+      <li class="frio" style="--w:9%"><span class="p">grapadora</span><span class="n">frío</span></li>
+      <li class="templado" style="--w:30%"><span class="p">viaje</span><span class="n">templado</span></li>
+      <li class="caliente" style="--w:58%"><span class="p">verano</span><span class="n">caliente</span></li>
+      <li class="ardiendo" style="--w:84%"><span class="p">arena</span><span class="n">ardiendo</span></li>
+    </ul>
+    <p>Cuando alguien escribe una palabra caliente o ardiendo, la ve todo el grupo. Así os vais dando pistas.</p>
+  </section>
+</main>
+
+<div id="sala" hidden>
+  <header class="barra">
+    <div class="barra-izq"><span class="sala-n">Sala <strong id="b-codigo"></strong></span><span id="b-ronda"></span></div>
+    <div class="reloj" id="reloj" role="timer" hidden></div>
+    <div class="barra-der"><span id="b-yo"></span><button class="enlace" id="salir" type="button">Salir</button></div>
+  </header>
+  <p class="corte" id="corte" role="status" hidden></p>
+
+  <!-- Sala de espera -->
+  <section class="vista espera" data-vista="espera">
+    <div class="invita panel">
+      <p>Entrad en <b id="direccion"></b> con este código</p>
+      <p class="codigo-grande" id="codigo-grande"></p>
+      <div class="botones">
+        <button class="boton solo-organiza" data-mandar="empezar" type="button">Empezar la partida</button>
+        <button class="boton hueco" id="copiar" type="button">Copiar enlace</button>
+      </div>
+      <p class="ayuda solo-invitada">La partida empieza cuando quiera quien organiza.</p>
+    </div>
+    <div class="quienes">
+      <h2>En la sala <span class="cuenta" id="cuenta"></span></h2>
+      <ul class="fichas" id="gente"></ul>
+    </div>
+    <form class="ajustes panel solo-organiza" id="ajustes">
+      <h2>Ajustes</h2>
+      <div class="pasos">
+        <label><span>Rondas</span><span class="paso"><button type="button" data-paso="-1" aria-label="Menos rondas">−</button><input type="number" name="rondas" min="1" max="20"><button type="button" data-paso="1" aria-label="Más rondas">+</button></span></label>
+        <label><span>Minutos</span><span class="paso"><button type="button" data-paso="-1" aria-label="Menos minutos">−</button><input type="number" name="minutos" min="1" max="15"><button type="button" data-paso="1" aria-label="Más minutos">+</button></span></label>
+        <label><span>Máximo</span><span class="paso"><button type="button" data-paso="-5" aria-label="Menos personas">−</button><input type="number" name="max" min="2" max="100"><button type="button" data-paso="5" aria-label="Más personas">+</button></span></label>
+      </div>
+      <fieldset><legend>Palabras secretas</legend>
+        <div class="trozos">
+          <label><input type="radio" name="pack" value="mezcla"><span>Mezcla</span></label>
+          <label><input type="radio" name="pack" value="cotidianas"><span>Cotidianas</span></label>
+          <label><input type="radio" name="pack" value="nuestro"><span>Nuestro mundo</span></label>
+          <label><input type="radio" name="pack" value="variadas"><span>Variadas</span></label>
+        </div><p class="ayuda" id="ayuda-pack"></p></fieldset>
+      <fieldset><legend>Qué ve el grupo durante la ronda</legend>
+        <div class="trozos">
+          <label><input type="radio" name="compartir" value="caliente"><span>Calientes y ardiendo</span></label>
+          <label><input type="radio" name="compartir" value="templado"><span>También templadas</span></label>
+          <label><input type="radio" name="compartir" value="nada"><span>Ninguna</span></label>
+        </div></fieldset>
+      <fieldset><legend>Cuando alguien acierta</legend>
+        <div class="trozos">
+          <label><input type="radio" name="alAcertar" value="minuto"><span>Queda un minuto</span></label>
+          <label><input type="radio" name="alAcertar" value="seguir"><span>La ronda sigue</span></label>
+          <label><input type="radio" name="alAcertar" value="fin"><span>Se acaba</span></label>
+        </div></fieldset>
+      <label class="llave"><input type="checkbox" name="pistas"><i></i><span>Pistas automáticas</span></label>
+      <label class="llave"><input type="checkbox" name="juega"><i></i><span>Yo también juego<small id="ayuda-juega"></small></span></label>
+    </form>
+  </section>
+
+  <!-- Ronda -->
+  <section class="vista ronda" data-vista="ronda">
+    <div class="tablero panel">
+      <div class="arriba">
+        <form id="f-palabra" class="escribir solo-juega" autocomplete="off">
+          <input id="palabra" maxlength="30" placeholder="Escribe una palabra" aria-label="Escribe una palabra" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+          <button class="boton" type="submit">Probar</button>
+        </form>
+        <p class="ultima solo-juega" id="ultima" role="status"></p>
+        <div class="mandos solo-organiza">
+          <button class="boton mini hueco" data-mandar="pista" type="button">Dar pista</button>
+          <button class="boton mini hueco" data-mandar="minuto" type="button">Un minuto más</button>
+          <button class="boton mini hueco" id="terminar" type="button">Terminar</button>
+          <button class="boton mini hueco solo-presenta" id="ver-secreta" type="button">Ver la palabra</button>
+        </div>
+      </div>
+      <div class="termo" id="termo" role="img" aria-label="Termómetro con lo cerca que está cada persona">
+        <div class="puntos" id="puntos"></div>
+        <div class="tubo"><i id="mercurio"></i></div>
+        <div class="zonas"><span class="frio">frío</span><span class="templado">templado</span><span class="caliente">caliente</span><span class="ardiendo">ardiendo</span></div>
+      </div>
+      <ul class="pistas" id="pistas" aria-label="Pistas" aria-live="polite"></ul>
+    </div>
+
+    <nav class="pestanas" role="tablist">
+      <button type="button" role="tab" data-panel="grupo">Del grupo <b id="n-grupo">0</b></button>
+      <button type="button" role="tab" data-panel="mias" class="solo-juega">Tuyas <b id="n-mias">0</b></button>
+      <button type="button" role="tab" data-panel="personas">Personas</button>
+    </nav>
+
+    <div class="columnas" id="columnas" data-panel="grupo">
+      <section class="col" data-col="grupo"><h2>Palabras del grupo</h2><ol class="palabras" id="grupo"></ol><p class="vacio" id="v-grupo"></p></section>
+      <section class="col" data-col="mias"><h2>Tus palabras</h2><ol class="palabras menor" id="mias"></ol><p class="vacio" id="v-mias">Empieza por cualquier palabra. Las primeras suelen salir frías.</p></section>
+      <section class="col" data-col="personas"><h2>Quién va más cerca</h2><ol class="personas" id="personas"></ol></section>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section class="vista resultado" data-vista="resultado">
+    <div class="revelada">
+      <p>La palabra era</p>
+      <p class="secreta" id="secreta"></p>
+      <p class="quien-acierta" id="quien-acierta"></p>
+      <p class="ayuda" id="t-cerca">Las más cercanas eran</p>
+      <ul class="cerca" id="cerca" aria-labelledby="t-cerca"></ul>
+      <div class="botones solo-organiza">
+        <button class="boton" id="siguiente" data-mandar="empezar" type="button">Siguiente ronda</button>
+        <button class="boton" id="otra" data-mandar="otra" type="button">Jugar otra partida</button>
+      </div>
+      <p class="ayuda solo-invitada" id="espera-sig"></p>
+    </div>
+    <ol class="podio" id="podio" aria-label="Podio" hidden></ol>
+    <div class="dos">
+      <section><h2 id="t-marcador">Marcador</h2><ol class="marcador" id="marcador"></ol></section>
+      <section><h2>Lo que ha probado cada persona</h2><div id="probadas"></div></section>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p class="claim">Singular by design · Lo singular, en plural</p>
+  <p class="creditos">Inspirado en Contexto y en <a href="https://github.com/cristiantrigo/Clueless" rel="noreferrer">Clueless Party</a>, de Cristian Trigo, de donde salen los campos de palabras. Vectores de <a href="https://github.com/commonsense/conceptnet-numberbatch" rel="noreferrer">ConceptNet Numberbatch</a> (CC BY-SA 4.0).</p>
+</footer>
+
+<dialog id="dialogo"><form method="dialog"><p id="d-texto"></p><div class="botones"><button class="boton hueco mini" value="no" id="d-no">Cancelar</button><button class="boton mini" value="si" id="d-si"></button></div></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
