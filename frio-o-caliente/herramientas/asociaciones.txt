@@ -1,0 +1,351 @@
+perro: can cachorro ladrar mascota ladrido correa hueso lobo gato pastor labrador bulldog galgo chucho collar fiel guau veterinario cola
+gato: gatito felino maullar miau mascota ronronear bigote arañar perro tigre ratón siamés pelo leche zarpa veterinario siete tejado
+caballo: yegua potro jinete montar galopar relinchar establo herradura silla crin pony cuadra equitación trote burro cabalgar hípica
+vaca: toro ternero leche buey ganado mugir pasto granja ordeñar becerro res ternera establo prado muu filete oveja
+oveja: cordero lana rebaño pastor carnero balar cabra ganado redil borrego granja esquilar queso prado lobo
+conejo: liebre zanahoria madriguera orejas gazapo roedor pascua saltar mascota jaula hámster chistera cola
+gallina: gallo huevo pollo polluelo corral cacarear granja pluma ave pavo gallinero pico pato nido maíz
+pato: ganso cisne estanque ave lago pluma graznar pico nadar oca laguna gallina donald plumaje parque
+elefante: trompa colmillo mamut marfil rinoceronte hipopótamo áfrica sabana circo gigante manada pesado memoria safari zoo
+jirafa: cuello sabana áfrica alto cebra manchas safari zoo largo elefante antílope gacela animal árbol
+león: melena felino rugir tigre selva leona rey sabana cachorro fiera rugido pantera safari zodiaco zoo leopardo
+tigre: felino rayas bengala león pantera leopardo selva jaguar garra fiera rugir puma depredador gato
+oso: osezno panda polar miel hibernar peluche cueva grizzly bosque garra pardo zarpa salmón koala
+lobo: manada aullar loba coyote aullido luna bosque caperucita perro zorro colmillo feroz depredador hocico oveja
+zorro: astuto zorra raposa madriguera lobo cola gallina naranja bosque coyote caza hurón tejón espada
+ardilla: bellota nuez árbol roedor castor cola bosque avellana trepar marmota ratón parque conejo
+ratón: rata queso roedor ratonera gato hámster teclado ordenador cola madriguera agujero pantalla laboratorio
+murciélago: vampiro cueva noche alas ciego colgar mamífero nocturno búho volar lechuza ultrasonido eco oscuridad sangre halloween batman insecto
+búho: lechuza noche nocturno ave ojos sabio pluma bosque mochuelo ulular volar rapaz sabiduría murciélago
+águila: halcón ave rapaz pico garra volar cóndor buitre alas presa nido pluma cumbre gavilán majestuosa
+pingüino: antártida hielo polo ave frío nieve foca patinar huevo mar pico frac iceberg polar
+ballena: cetáceo delfín mar océano cachalote orca gigante mamífero krill arpón foca cola chorro tiburón jonás
+delfín: cetáceo mar ballena orca saltar mamífero inteligente océano nadar acuario foca aleta ola marino
+tiburón: mandíbula escualo aleta diente mar depredador océano pez ataque ballena acuario martillo surfista sangre peligro
+pulpo: tentáculo calamar ventosa sepia gallego tinta mar marisco ocho molusco medusa pimentón octópodo acuario
+cangrejo: pinza marisco caparazón langosta playa roca mar crustáceo gamba centollo buey concha arena cáncer
+tortuga: caparazón lenta galápago reptil liebre lento concha marina lagarto longevo mar huevo cocodrilo animal
+serpiente: víbora cobra boa reptil veneno anaconda culebra pitón reptar cascabel lagarto escama morder colmillo manzana
+rana: sapo renacuajo anfibio charca croar saltar estanque verde príncipe ancas mosca lago salamandra lengua
+abeja: miel avispa colmena panal picadura aguijón polen reina zumbido enjambre flor cera insecto apicultor abejorro
+mariposa: oruga crisálida capullo polilla alas insecto flor volar colores gusano metamorfosis primavera estómago libélula
+hormiga: hormiguero insecto reina cigarra antena colonia trabajadora pequeña termita fila cucaracha picnic migaja araña
+araña: telaraña tarántula tela insecto ocho patas veneno escorpión viuda picadura tejer seda miedo mosca hilo
+camello: dromedario joroba desierto reyes jiba beduino arena magos llama duna oasis caravana sed
+mono: simio chimpancé gorila plátano orangután primate selva mico macaco trepar babuino rama cola gracioso
+pan: panadería harina barra bocadillo miga panadero tostada trigo masa horno baguette hogaza molde levadura corteza mantequilla
+queso: leche curado manchego ratón cheddar cabra oveja parmesano mozzarella yogur lácteo cuajada rallar roquefort loncha vino pizza
+leche: vaca lácteo desayuno yogur queso nata batido biberón cereales mantequilla blanco ordeñar café cacao teta lactosa
+arroz: paella sushi grano china asiático risotto arrozal legumbre cereal pasta valencia cazuela cocido trigo
+sopa: caldo fideos puré plato cuchara crema guiso cena caliente verduras potaje gazpacho cocido consomé olla
+tortilla: huevo patata cebolla sartén francesa española batir pincho bocadillo freír cena cuajar omelette
+pizza: italia queso mozzarella masa pepperoni porción italiano tomate horno pasta hamburguesa pizzería repartidor napolitana
+chocolate: cacao bombón dulce tableta churros galleta tarta helado golosina postre caramelo negro suiza merienda azúcar
+helado: cucurucho vainilla frío polo verano postre heladería chocolate fresa sorbete dulce bola nata congelador granizado
+tarta: pastel cumpleaños bizcocho postre vela dulce nata chocolate pastelería merengue bollo boda manzana repostería magdalena
+galleta: dulce bizcocho chocolate merienda magdalena desayuno leche horno barquillo monstruo mantequilla bollo avena jengibre
+manzana: pera fruta manzano roja sidra eva apple melocotón tarta árbol verde pecado blancanieves compota gusano
+plátano: banana fruta mono amarillo canarias piel potasio racimo tropical macho pera mango
+naranja: mandarina cítrico zumo fruta limón valencia color pomelo vitamina exprimir gajo naranjo lima mondar
+limón: ácido lima cítrico limonada amarillo naranja exprimir agrio tequila fruta zumo pomelo limonero refresco
+fresa: frambuesa fruta roja nata mora arándano fresón cereza mermelada helado dulce batido huerto semilla
+sandía: melón fruta verano verde pepita roja refrescante tajada agua rodaja jugosa piña
+tomate: lechuga ensalada ketchup pepino rojo gazpacho salsa huerto verdura pimiento cebolla hortaliza frito pizza espagueti
+patata: patatas fritas puré tubérculo freír tortilla boniato chips verdura huerto zanahoria cebolla bolsa asada bravas
+zanahoria: conejo verdura naranja hortaliza patata huerto vista puré pepino raíz ensalada nabo burro vitamina
+cebolla: ajo llorar pelar sofrito verdura puerro picar lágrima capas hortaliza caramelizada zanahoria tortilla guiso
+ajo: cebolla vampiro alioli diente condimento perejil aliento guiso especia puerro olor sofrito pelar cabeza
+café: cafetera descafeinado cortado capuchino té cafeína taza cafetería desayuno expreso bar cacao azúcar grano camarero leche despertar
+azúcar: dulce sacarina caña edulcorante miel diabetes sal glucosa caramelo terrón café postre golosina blanco
+sal: pimienta salero salado marina mar condimento azúcar mineral sazonar especia cloruro yodo cocina vinagre
+miel: abeja panal colmena dulce jarabe cera oso azúcar polen apicultor pegajoso garganta mermelada tarro
+mantequilla: margarina pan tostada leche nata untar grasa mermelada lácteo cacahuete bollo crema galleta derretir
+yogur: lácteo leche griego natillas cuajada kéfir postre queso bífidus nevera fresa nata cremoso cuchara
+pescado: merluza bacalao atún sardina salmón pez marisco lenguado pescadería pescar espina mar trucha escama sushi carne
+paella: arroz valencia marisco azafrán sartén mejillón domingo pollo socarrat español gamba cazuela playa
+casa: hogar vivienda edificio piso apartamento chalet techo familia habitación alquiler mansión hipoteca cabaña tejado puerta mudanza
+puerta: pomo cerradura entrada llave portal abrir timbre cerrar ventana portazo picaporte verja salida llamar bisagra
+ventana: cristal persiana cortina ventanal balcón puerta vidrio vista marco abrir asomar aire luz edificio
+cocina: cocinar chef cocinero horno nevera fogón receta sartén olla comedor fregadero cazuela plato delantal vitrocerámica comida
+cama: dormir almohada colchón sábana litera manta dormitorio sueño edredón descansar siesta cabecero cuna pijama somier noche
+silla: sentarse sillón taburete asiento mesa banco respaldo mueble mecedora butaca sofá pata comedor sentar
+mesa: silla mantel comedor escritorio comer mueble tablero pata plato madera cena merienda banquete
+sofá: sillón butaca cojín salón tele manta siesta asiento cómodo tumbarse descansar mueble diván chaise película
+lámpara: bombilla luz linterna flexo iluminar genio foco farol candelabro mesilla techo aladino interruptor vela
+espejo: reflejo cristal reflejar imagen verse vidrio mirarse narciso baño madrastra peinarse maquillaje retrovisor vanidad
+nevera: frigorífico congelador frío cocina refrigerador electrodoméstico comida hielo leche imán lavadora cubito bebida
+ducha: bañera jabón agua baño grifo champú toalla gel lavarse mojarse higiene esponja mampara limpio
+baño: bañera ducha lavabo inodoro retrete váter toalla jabón aseo grifo espejo papel higiene orinar piscina
+escalera: peldaño escalón ascensor subir barandilla bajar rampa piso planta caerse mecánica bombero edificio
+tejado: techo teja azotea casa chimenea cubierta gotera gato tejedor lluvia antena edificio ático
+jardín: flor jardinero césped planta patio parque rosa huerto árbol regar seto terraza maceta enanito hierba
+llave: cerradura candado puerta cerrar abrir llavero cerrojo cerrajero coche perder inglesa casa secreto
+reloj: hora pulsera despertador minutero aguja segundero tiempo cronómetro cuco muñeca alarma minuto campanada puntual suizo
+manta: edredón cama frío sábana sofá abrigar colcha calor lana taparse invierno cojín cobertor arropar peso
+almohada: cama cojín dormir pluma colchón sábana sueño funda cabeza blanda edredón cervical siesta
+armario: ropa percha cajón ropero mueble cómoda vestidor dormitorio puerta guardar estantería camisa zapatero
+alfombra: moqueta suelo persa tapiz felpudo aladino aspiradora salón roja voladora pisar parqué lana
+cuchara: tenedor cubierto cuchillo cucharón sopa cucharada yogur plato remover mesa metal postre café
+tenedor: cuchara cuchillo cubierto pinchar plato comer mesa púa espagueti ensalada comida restaurante
+cuchillo: navaja cortar tenedor afilado cuchara puñal filo cubierto hacha daga carnicero cocina machete sierra
+vaso: copa jarra taza agua cristal beber bebida botella plástico lleno romper cubata cáliz
+plato: comida vajilla cuenco fuente bandeja menú cocina fregar mesa comer restaurante cubierto postre receta sopa
+sartén: cazuela freír olla cocina aceite cacerola mango tortilla huevo fuego antiadherente cocinar
+camisa: camiseta blusa corbata botón manga cuello traje planchar ropa chaqueta polo percha pantalón chaleco
+pantalón: vaqueros falda cinturón bermudas pierna ropa camisa bolsillo cremallera mallas pijama traje chándal
+zapato: zapatilla bota tacón calzado sandalia cordón pie suela calcetín cenicienta zapatería charol ropa
+calcetín: media pie zapato lana calzado zapatilla agujero par ropa navidad bota perder algodón lavadora
+abrigo: chaqueta chaquetón frío invierno bufanda ropa gabardina anorak capa piel plumas guante jersey perchero
+bufanda: cuello guante frío lana gorro invierno abrigo tejer pañuelo ropa chal jersey nieve
+sombrero: gorra gorro cabeza copa boina paja mago sol vaquero visera casco mexicano ala
+guante: mano manopla frío lana boxeo invierno bufanda látex dedo portero nieve béisbol cirujano
+gafas: lentes ver sol vista miope óptica oculista lentilla cristal montura ojo leer graduar miopía
+paraguas: lluvia sombrilla mojarse chubasquero tormenta impermeable llover nube poppins bastón charco otoño
+mochila: bolsa escuela espalda maleta excursión libro colegio bolso cremallera macuto viaje camping estuche cargar
+pijama: dormir cama bata camisón ropa noche zapatilla cómodo domingo sueño casa algodón siesta
+botón: ojal camisa coser pulsar cremallera interruptor hilo ropa apretar tecla abrochar ascensor mando
+coche: automóvil vehículo conducir rueda motor garaje volante carretera taxi furgoneta conductor aparcar camión gasolina moto tráfico carro
+tren: vagón ferrocarril estación locomotora vía metro raíl tranvía andén maquinista viaje revisor billete túnel vapor cercanías
+avión: volar piloto aeropuerto vuelo aerolínea azafata helicóptero ala avioneta aterrizar despegar viaje pasajero turbulencia cielo cabina
+barco: buque velero mar yate ancla puerto navegar capitán crucero vela marinero nave timón bote naufragio remo
+bicicleta: bici pedal ciclista ciclismo rueda casco manillar moto sillín patinete triciclo carril montar cadena tándem
+autobús: bus parada autocar conductor transporte pasajero metro tranvía billete microbús escolar viaje asiento
+camión: camionero remolque furgoneta vehículo carga tráiler mercancía carretera coche transporte grúa basura autopista
+helicóptero: hélice volar avión piloto rescate aterrizar aspa dron aire vuelo militar cielo
+semáforo: rojo verde ámbar tráfico cruce peatón calle parar coche señal luz paso atasco
+puente: río cruzar colgante acueducto arco túnel viaducto pasarela carretera orilla ingeniero dental agua
+carretera: autopista asfalto camino autovía coche curva tráfico conducir arcén calle peaje viaje señal atasco ruta
+mano: dedo palma guante puño brazo uña saludar muñeca pie izquierda derecha anillo aplaudir apretón tocar
+ojo: pupila párpado pestaña mirada ver iris vista ceja lágrima retina gafas mirar visión oreja pirata
+nariz: olfato oler fosa moco respirar estornudar olor cara resfriado boca pinocho payaso oreja pañuelo
+boca: labio lengua diente beso hablar comer cara sonrisa saliva masticar besar bostezo paladar callar
+oreja: oído escuchar oír pendiente lóbulo auricular cabeza nariz sordo van conejo burro sonido
+pie: pierna zapato tobillo talón calcetín andar dedo mano caminar huella planta cojo pisar podólogo
+diente: muela dentista colmillo encía caries boca cepillo morder masticar incisivo dentadura sonrisa dentífrico ratoncito
+corazón: amor latido arteria sangre cardíaco latir pecho alma infarto cardiólogo órgano pulso vena san romántico
+rodilla: pierna codo menisco rótula articulación tobillo muslo doblar arrodillarse pantorrilla caída hueso lesión
+pelo: cabello peluquero melena calvo peinado trenza peine champú barba rizo flequillo cana vello peluquería tinte coleta
+dedo: mano anillo uña pulgar índice meñique pie guante señalar yema tocar huella huesos
+playa: arena mar ola costa bañarse sombrilla toalla bañador bikini verano orilla sol surf bronceado caribe isla paseo crema chiringuito vacaciones
+montaña: cima cumbre monte pico sierra escalar cordillera alpinista ladera valle nieve colina everest excursión senderismo rocas
+río: arroyo caudal orilla afluente corriente lago puente cascada amazonas agua pescar canoa ebro cauce mar trucha
+bosque: árbol selva pino arboleda hoja roble seta lobo jungla leñador naturaleza caperucita hayedo parque verde
+desierto: arena sahara duna camello oasis cactus calor sed árido seco espejismo páramo beduino sequía
+isla: archipiélago náufrago mar ibiza península costa océano playa canarias palmera tropical tesoro desierta robinson
+volcán: lava erupción magma cráter ceniza terremoto montaña etna pompeya humo fuego teide explotar
+lluvia: llover paraguas tormenta nube chubasco mojarse gota diluvio charco trueno granizo impermeable clima llovizna otoño
+nieve: nevar nevada esquí muñeco copo frío hielo invierno blanco trineo montaña avalancha helada bola
+viento: aire brisa huracán soplar ráfaga vendaval cometa tormenta tornado molino ventoso cierzo norte
+tormenta: trueno rayo relámpago lluvia tempestad huracán granizo nube tornado viento diluvio ciclón truenos mar
+nube: cielo lluvia niebla algodón tormenta nublado blanco trueno gris vapor internet sol clima
+sol: luna solar calor día amanecer brillar luz estrella cielo verano playa rayo bronceado planeta crema astro
+luna: sol noche satélite eclipse lobo astronauta marea estrella cráter llena cielo planeta creciente menguante miel
+estrella: cielo sol constelación galaxia noche astro planeta fugaz luna famoso brillar universo astronomía cometa polar
+arena: playa duna desierto castillo grano mar polvo reloj tierra cemento gladiador rastrillo orilla
+fuego: llama incendio hoguera quemar bombero chimenea calor arder brasa cerilla humo ceniza mechero caliente infierno
+hielo: frío cubito congelar iceberg nieve glaciar congelador patinar helado escarcha derretir polo nevera invierno
+lápiz: bolígrafo goma dibujar sacapuntas escribir pluma rotulador papel cuaderno punta mina estuche pincel dibujo
+libro: leer novela página biblioteca lectura librería autor cuento lector capítulo escritor portada historia papel texto
+cuaderno: libreta lápiz escribir hoja apuntes bolígrafo papel nota escuela deberes libro diario página agenda
+tijeras: cortar papel peluquero costurera podar costura afilado piedra cuchillo peluquería tela manualidades
+papel: hoja folio cuaderno escribir cartón carta árbol periódico celulosa impresora libro sobre lápiz reciclar tijeras
+escuela: colegio profesor alumno clase maestro instituto aula estudiar universidad enseñanza recreo deberes aprender pizarra estudiante
+biblioteca: libro bibliotecario leer silencio lectura estudiar estantería librería archivo universidad enciclopedia préstamo
+hospital: médico enfermera paciente ambulancia clínica urgencias enfermo cirujano quirófano doctor operación sanidad camilla salud
+cine: película palomitas actor director pantalla butaca hollywood teatro estreno cartelera óscar entrada actriz terror
+museo: arte exposición cuadro galería escultura pintura louvre prado artista visita obra historia estatua picasso
+circo: payaso acróbata carpa malabarista trapecista domador león espectáculo equilibrista elefante magia trapecio función feria
+farmacia: medicamento farmacéutico pastilla medicina receta jarabe aspirina botica cruz enfermo tirita droguería hospital
+supermercado: compra tienda carrito mercado cajero comida producto oferta bolsa comprar cliente almacén marca
+pelota: balón fútbol jugar tenis botar juego baloncesto deporte gol bola portería raqueta redonda perro
+muñeca: barbie juguete niña brazo peluche jugar pulsera reloj trapo infancia mano casita marioneta
+globo: inflar cumpleaños aire helio fiesta explotar volar hinchar terráqueo pinchar payaso flotar aerostático
+guitarra: cuerda guitarrista flamenco violín música eléctrica acorde bajo instrumento rock ukelele púa concierto tocar
+piano: pianista tecla teclado música órgano violín mozart beethoven partitura instrumento sonata cola concierto tocar
+tambor: batería percusión baqueta música bombo pandereta ritmo instrumento golpear redoble tribu marcha trompeta
+teléfono: móvil llamar llamada número auricular teclado cabina hablar marcar mensaje colgar contestar whatsapp batería contacto
+ordenador: portátil computadora teclado ratón pantalla informática programa internet impresora software tablet videojuego disco virus
+televisión: tele serie programa pantalla canal mando película antena presentador sofá anuncio noticias telediario radio ver
+cámara: foto fotografía fotógrafo vídeo objetivo lente flash película retrato trípode imagen grabar móvil
+martillo: clavo herramienta golpear destornillador sierra thor carpintero yunque alicates clavar mazo juez obra taladro
+castillo: fortaleza torre rey princesa medieval palacio foso muralla caballero almena arena reina dragón fantasma
+fantasma: espíritu espectro miedo susto sábana alma casa halloween ánima monstruo aparición terror muerto castillo encantada
+pirata: barco tesoro parche corsario loro bandera mar capitán espada calavera caribe abordaje ron botín isla
+robot: máquina androide autómata inteligencia tecnología metal ciborg humanoide futuro dron programar mecánico droide aspiradora
+regalo: sorpresa cumpleaños navidad lazo obsequio envolver papel reyes dar fiesta detalle presente santa caja
+vela: cera llama cumpleaños mecha candelabro luz tarta barco encender soplar cirio apagón navegar romántico
+cumpleaños: tarta fiesta regalo vela globo felicidades aniversario edad invitado celebrar soplar cumplir año invitación piñata
+navidad: nochebuena villancico belén regalo reyes árbol papá turrón diciembre nieve familia estrella pavo navideño adviento
+secreto: confidencial oculto misterio susurro confesar espía ocultar privado contar confianza contraseña revelar callar enigma escondido
+viaje: viajar maleta avión vacaciones turista excursión aventura trayecto billete turismo crucero destino hotel ruta pasaporte
+sueño: dormir soñar pesadilla cama cansancio insomnio despertar siesta onírico noche almohada bostezo deseo ronquido
+miedo: terror pánico susto temor fobia pavor asustar monstruo oscuridad valiente horror fantasma cobarde temblar pesadilla
+música: canción cantar melodía ritmo concierto guitarra músico sonido orquesta nota piano cantante disco radio bailar
+baile: bailar danza bailarín salsa discoteca tango música flamenco coreografía vals ritmo fiesta bachata pista ballet
+guerra: batalla soldado ejército conflicto combate paz militar arma bomba tanque enemigo invasión muerte mundial trinchera
+paz: tranquilidad guerra calma armonía paloma serenidad tregua silencio acuerdo zen blanco amor descanso gandhi
+tiempo: reloj hora minuto segundo día clima año pasado futuro época duración cronómetro lluvia rato calendario
+futuro: mañana porvenir pasado destino presente adivino tiempo robot próximo predicción tecnología progreso sueño venidero
+pasado: ayer historia antiguo futuro recuerdo presente tiempo anterior memoria nostalgia antes infancia viejo
+infancia: niñez niño juguete adolescencia colegio recuerdo bebé jugar inocencia crecer parque juventud abuelos pasado
+verano: playa calor vacaciones sol agosto julio invierno piscina helado primavera estación junio bañador chanclas
+invierno: frío nieve otoño diciembre enero abrigo bufanda navidad hielo estación chimenea esquí verano manta
+otoño: hoja invierno octubre estación castaña noviembre marrón lluvia primavera septiembre seta nostalgia viento calabaza
+primavera: flor abril mayo estación polen alergia marzo verano florecer otoño jardín mariposa rosa
+mañana: amanecer desayuno madrugada despertar tarde alba día despertador futuro sol levantarse temprano ayer café
+noche: oscuridad luna madrugada dormir estrella anochecer oscuro nocturno tarde cena cama sueño discoteca día búho
+sombra: oscuridad silueta sol luz árbol sombrilla fresco oscuro peter reflejo ojos penumbra fantasma
+ajedrez: tablero peón jaque rey reina alfil torre jugada damas partida estrategia ficha caballo inteligencia kasparov
+teatro: actor escenario obra drama telón comedia función actriz tragedia espectáculo ópera público cine máscara ensayo
+pintura: cuadro pintor pincel lienzo arte color óleo acuarela dibujo artista picasso museo brocha retrato
+poesía: poema verso poeta rima soneto estrofa literatura lorca neruda prosa amor metáfora escribir
+novela: libro relato ficción escritor literatura autor capítulo personaje narrativa leer cervantes cuento romántica policíaca
+periódico: diario noticia periodista prensa revista titular reportaje kiosco portada leer papel artículo información
+mapa: atlas plano geografía ruta país brújula gps cartografía tesoro territorio orientarse carretera globo escala
+tesoro: pirata cofre oro mapa isla joya botín moneda riqueza enterrado valioso buscar secreto
+brújula: norte orientación rumbo mapa sur navegar excursión perderse imán aguja explorador gps barco
+laberinto: salida minotauro perderse enredo pasillo confuso jardín camino encrucijada seto perdido muro
+espada: sable caballero puñal escudo esgrima daga filo lanza duelo guerrero arma zorro samurái excalibur
+corona: rey reina tiara princesa trono monarca oro joya realeza diadema espinas dentista cabeza
+rey: reina príncipe trono corona monarca monarquía castillo reino palacio felipe majestad león mago ajedrez
+bruja: hechicera escoba hechizo bruja mago maldición caldero halloween gato poción magia verruga conjuro cuento
+magia: mago hechizo truco ilusionismo bruja varita conjuro encantamiento potter chistera ilusión hada poción
+planeta: tierra marte saturno júpiter venus órbita sistema estrella luna espacio mundo galaxia mercurio astro
+cohete: nave espacial astronauta nasa misil espacio lanzamiento propulsor luna despegue satélite petardo órbita
+telescopio: astronomía astrónomo estrella observar galileo hubble lente planeta observatorio luna microscopio universo mirar
+átomo: molécula electrón protón neutrón núcleo partícula química física nuclear materia ion elemento bomba
+imán: magnetismo metal atraer polo hierro nevera magnético brújula atracción campo pegar acero
+electricidad: corriente enchufe cable energía luz voltio electricista bombilla calambre eléctrico rayo tesla batería interruptor
+gravedad: newton caer manzana peso física planeta atracción fuerza ingravidez masa tierra flotar espacio
+eclipse: luna sol solar sombra lunar planeta oscuridad astronomía cielo tapar fenómeno astro
+galaxia: universo estrella vía láctea cosmos planeta espacio andrómeda nebulosa astronomía lejana constelación guerras
+laboratorio: científico probeta experimento química ciencia microscopio investigación bata investigador ensayo ratón biología
+dinero: billete moneda euro rico banco pagar riqueza efectivo cartera dólar ahorro sueldo comprar pobreza
+banco: dinero cuenta cajero hipoteca préstamo crédito ahorro atraco parque banquero sentarse asiento peces
+mercado: puesto fruta comprar tienda vender supermercado frutería bolsa venta mercadillo pescadería plaza comercio
+trabajo: empleo oficina jefe sueldo empresa empleado trabajar profesión currículum paro oficio obrero lunes esfuerzo
+jefe: director empresa empleado patrón mandar trabajo líder superior oficina gerente encargado indio orden
+juicio: juez tribunal abogado acusado testigo sentencia culpable jurado fiscal justicia veredicto inocente muela
+abogado: juez juicio defensa derecho bufete ley fiscal cliente letrado tribunal toga notario procurador
+policía: agente detective comisaría delincuente ladrón arrestar sirena patrulla inspector guardia porra crimen uniforme
+ladrón: robar atracador robo delincuente caco ratero policía cárcel banco carterista mangante atraco pasamontañas
+cárcel: prisión preso celda reja delincuente delito prisionero condena barrotes ladrón fuga alcatraz calabozo juicio
+médico: doctor hospital enfermera cirujano paciente medicina receta bata consulta enfermo pediatra fonendoscopio clínica
+bombero: incendio fuego manguera camión casco rescate sirena escalera apagar llama hacha agua
+cocinero: chef cocina restaurante receta delantal cocinar comida gorro camarero plato menú sartén
+carpintero: madera mueble sierra serrucho carpintería martillo clavo ebanista josé taller tabla pájaro
+astronauta: espacio luna nasa nave cohete armstrong casco ingravidez planeta escafandra cosmonauta espacial traje
+payaso: circo nariz risa broma bufón peluca maquillaje cómico chiste gracioso zapatos globo
+fiesta: celebrar cumpleaños discoteca baile celebración música globo carnaval verbena invitado boda alcohol feria juerga
+boda: novia novio matrimonio anillo casarse iglesia vestido luna banquete ramo casamiento invitado altar cura
+bandera: país himno asta nación color símbolo escudo patria pirata españa ondear estandarte blanca
+himno: bandera canción nacional patria nación cantar marsellesa país equipo letra coro melodía
+carnaval: disfraz máscara brasil febrero comparsa confeti venecia chirigota fiesta desfile cádiz carroza samba
+feria: noria atracción tómbola sevilla caseta tiovivo algodón fiesta montaña circo rebujito feriante verbena
+risa: reír carcajada sonrisa chiste broma humor cosquillas gracioso alegría payaso divertido comedia llanto
+lágrima: llorar llanto tristeza ojo pañuelo pena cebolla sollozo gota triste emoción dolor cocodrilo
+abrazo: beso cariño abrazar caricia amor amigo afecto brazo ternura consuelo saludo apretón oso
+beso: besar labio boca amor abrazo caricia mejilla cariño novio romántico pareja enamorado príncipe
+mentira: mentir engaño verdad falso mentiroso pinocho embuste trola excusa bulo farsa engañar nariz
+suerte: azar lotería fortuna trébol amuleto casualidad herradura premio afortunado destino gafe desear dado
+victoria: ganar triunfo vencer derrota campeón éxito batalla medalla conquista trofeo celebrar copa
+derrota: perder victoria fracaso perdedor vencer vencido batalla rendición caída partido rival eliminación
+error: fallo equivocación equivocarse fallar falta errata tachar confusión goma incorrecto culpa despiste corregir
+consejo: aconsejar recomendación sugerencia ayuda consejero asesor opinión advertencia sabio guía amigo consulta
+promesa: prometer juramento compromiso jurar palabra cumplir pacto político confianza votos meñique acuerdo
+venganza: vengar odio rencor represalia ira castigo revancha justicia traición enemigo plato resentimiento furia
+idioma: lengua inglés hablar español traducir francés dialecto traductor lenguaje vocabulario gramática bilingüe chino acento
+alfabeto: letra abecedario vocal consonante griego escritura braille leer silabario sílaba orden morse cirílico
+palabra: letra sílaba frase diccionario hablar vocablo lenguaje término verbo significado decir adjetivo escribir
+silencio: callar ruido mudo calma callado silencioso biblioteca paz quietud sonido oír tranquilidad hablar minuto
+eco: sonido resonar repetir cueva montaña voz reverberación rebotar ecología valle grito acústica
+grito: gritar chillido alarido susto aullido voz clamor miedo rugido ruido munch llamar terror
+puerto: barco muelle marinero mar faro buque bahía ancla yate costa contenedor embarcadero grúa aeropuerto
+faro: luz mar costa puerto barco torre farero coche acantilado linterna señal alejandría bombilla
+submarino: periscopio mar nemo buque buzo sumergir océano torpedo amarillo profundidad barco nautilus
+ola: mar surf tsunami playa marea surfista océano espuma agua surfear romper calor onda
+marea: mar luna ola playa baja pleamar costa océano bajamar alta orilla corriente agua
+disfraz: carnaval máscara halloween disfrazarse peluca traje fiesta superhéroe careta maquillaje pirata bruja personaje
+tatuaje: tatuador piel tinta aguja dibujo piercing brazo tatuar marinero permanente cuerpo símbolo
+peluquería: peluquero pelo cabello tijeras tinte peinado secador champú barbero cortar belleza rulo peine corte
+maquillaje: pintalabios rímel colorete sombra labio cara cosmético brocha base belleza espejo payaso uña
+perfume: colonia fragancia aroma oler olor frasco esencia desodorante nariz francés incienso flor jabón
+invento: inventor inventar edison patente descubrimiento creación idea rueda bombilla innovación genio máquina tecnología
+fábrica: industria obrero máquina producción factoría nave chimenea cadena trabajador industrial taller humo polígono
+máquina: aparato motor robot mecánico fábrica engranaje artefacto tecnología mecanismo expendedora coser industria herramienta
+motor: coche gasolina mecánico máquina cilindro turbina moto vehículo diésel arrancar aceite avería hélice
+gasolina: combustible petróleo gasolinera diésel coche motor depósito surtidor repostar octano mechero contaminación energía
+ascensor: elevador escalera piso edificio subir botón planta bajar espejo vecino montacargas claustrofobia rascacielos
+pantalla: televisión ordenador monitor cine móvil tele tablet píxel táctil ver proyector imagen brillo
+internet: web red wifi google navegador ordenador página online facebook correo virtual conexión router buscar
+contraseña: clave usuario código password seguridad secreto pin cuenta acceso olvidar cifrado internet hacker
+virus: bacteria enfermedad gripe infección contagio vacuna pandemia microbio fiebre mascarilla ordenador coronavirus epidemia
+vacuna: inyección virus jeringuilla pinchazo enfermera gripe inmunidad aguja enfermedad brazo antídoto sarampión dosis
+esqueleto: hueso calavera cráneo costilla muerto halloween vértebra columna anatomía cuerpo fémur ataúd radiografía
+sangre: rojo vena herida vampiro corazón arteria transfusión glóbulo hemorragia sangrar plasma donar corte
+fiebre: termómetro enfermo gripe temperatura enfermedad calor malaria paracetamol escalofrío virus sudor sábado frente
+tos: toser garganta resfriado jarabe catarro estornudo gripe bronquitis mocos asma constipado pulmón caramelo
+cicatriz: herida piel corte marca quemadura grapa curar sangre punto potter costra operación puntada
+vacaciones: playa verano viaje descanso agosto hotel turismo relax viajar maleta ocio sol camping puente festivo
+maleta: equipaje viaje aeropuerto ropa mochila viajar baúl maletín avión hotel ruedas vacaciones facturar
+aeropuerto: avión vuelo maleta pasajero terminal piloto aduana viaje aterrizar azafata facturar retraso pasaporte
+hotel: habitación hostal recepción huésped botones vacaciones alojamiento turista reserva motel resort viaje estrellas
+turista: viajero cámara turismo viajar guía vacaciones hotel visitar extranjero guiri mapa excursión monumento
+cerebro: mente cabeza neurona pensar inteligencia cráneo hemisferio neurología órgano memoria neurólogo corteza zombi psicología autismo
+mente: cerebro pensar pensamiento psicología cabeza inteligencia psique alma consciencia imaginación razón intelecto cuerpo idea espíritu
+memoria: recordar recuerdo olvidar olvido cerebro mente alzheimer retener pasado memorizar elefante disco examen amnesia
+detalle: minucioso pequeño minucia regalo precisión matiz fijarse observar preciso perfeccionista lupa particularidad cuidado
+orden: ordenar caos organizar desorden limpieza organización mandato ordenado alfabético colocar armario fila mandar lista rutina
+rutina: costumbre hábito diario horario repetir repetición cotidiano aburrido monotonía monótono lunes trabajo calendario despertador gimnasio orden predecible
+ruido: sonido estruendo molesto silencio estrépito grito alboroto escándalo bullicio oído obra música tráfico taladro auriculares sobrecarga
+calma: tranquilidad serenidad paz sosiego tranquilo relajación relax quietud silencio paciencia zen descanso respirar yoga mar meditación
+descanso: reposo pausa relax relajación siesta dormir descansar recreo vacaciones tranquilidad sofá cama calma zen paz parar sueño respiro tumbarse domingo ocio yoga
+cansancio: fatiga agotamiento cansado sueño dormir agotado bostezo estrés descansar esfuerzo siesta ejercicio burnout extenuación
+energía: electricidad fuerza potencia solar vitalidad nuclear motor pila batería cansancio renovable combustible vigor eólica
+soledad: solo solitario aislamiento abandono tristeza náufrago silencio vacío melancolía desierto compañía ermitaño nostalgia
+amistad: amigo compañerismo cariño confianza compañero amor lealtad afecto fraternidad pandilla abrazo enemistad colega
+curiosidad: curioso interés gato investigar pregunta explorar intriga descubrir saber cotilla indagar aprender asombro
+interés: curiosidad atención interesante banco afición beneficio motivación hipoteca pasión hobby préstamo atraer hiperfoco
+concentración: atención foco concentrarse estudiar enfoque distracción examen hiperfoco silencio mente meditación ajedrez campo
+obsesión: obsesivo manía fijación fanatismo compulsión adicción hiperfoco pasión idea enamoramiento psicópata loco
+puzle: pieza rompecabezas encajar juego crucigrama enigma rubik paciencia sudoku acertijo montar mesa imagen
+colección: coleccionista coleccionar sello cromo álbum conjunto moneda museo serie pieza muestrario recopilación figura
+dinosaurio: fósil tiranosaurio jurásico extinción reptil velociraptor prehistoria huevo meteorito mamut paleontólogo lagarto hueso
+calendario: mes fecha día año agenda almanaque enero semana adviento festivo diciembre lunes planificar tiempo
+lista: compra enumerar listado enumeración tachar elenco nombres orden apuntar tareas inteligente índice inventario
+etiqueta: marca precio ropa pegatina nombre etiquetar rótulo gala protocolo molestar clasificar camiseta hashtag
+máscara: careta disfraz carnaval antifaz cara ocultar mascarilla teatro veneciana zorro superhéroe masking rostro fingir
+luz: lámpara bombilla sol iluminar oscuridad brillo linterna electricidad foco vela claridad interruptor rayo día
+textura: tacto suave rugoso áspero liso piel tela tocar rugosidad superficie blando sensorial comida
+mirada: ojo mirar vista observar contacto vistazo ver guiño pupila párpado parpadear reojo atención
+conversación: hablar charla diálogo conversar plática charlar teléfono escuchar debate tertulia café coloquio amigo
+ironía: sarcasmo irónico humor burla sátira broma sentido literal chiste cinismo parodia doble contrario
+broma: chiste risa gracia bromista inocentada burla humor payaso gracioso bromear cachondeo ironía reír
+verdad: mentira sincero sinceridad cierto honestidad real veracidad realidad juramento falso hecho franqueza detective
+sinceridad: honestidad verdad franqueza sincero confianza honesto transparencia mentira directo brusco amistad claridad
+justicia: juez ley tribunal derecho balanza juicio injusticia igualdad abogado justo castigo cárcel equidad
+identidad: carné personalidad dni yo nombre nacionalidad propio singularidad pertenencia género quién huella ser
+sensibilidad: sensible emoción delicadeza empatía sentimiento piel tacto ternura hipersensibilidad llorar sentir arte
+olor: oler perfume aroma nariz olfato fragancia peste hedor pestilencia apestar colonia fétido flor
+sorpresa: regalo asombro inesperado sorprender susto fiesta imprevisto asombrar cumpleaños sobresalto sorprendente boquiabierto huevo
+plan: planificar proyecto estrategia idea organizar planear objetivo agenda esquema quedar programa estratagema finde
+cambio: cambiar transformación modificación evolución mudanza novedad moneda metamorfosis variación alteración revolución nuevo diferente
+multitud: gentío muchedumbre gente masa concierto aglomeración manifestación muchos agobio público estadio bulla
+timbre: puerta llamar campana sonar portero sonido visita alarma botón inesperado campanilla bicicleta casa
+refugio: cueva cobijo guarida protección montaña búnker abrigo albergue hogar cabaña tienda escondite seguro
+hogar: casa familia vivienda chimenea calor nido refugio madre techo acogedor mudanza sofá domicilio
+pregunta: respuesta interrogación duda preguntar interrogante cuestión examen responder cuestionario curiosidad contestar entrevista signo
+universo: cosmos galaxia espacio estrella planeta infinito astronomía mundo bigbang cosmología astro vacío multiverso
+regla: norma medir ley centímetro menstruación prohibición reglamento escuadra juego línea obligación normativa obedecer
+precisión: exactitud exacto preciso detalle medir reloj cirujano puntería rigor milímetro láser perfección francotirador
+juego: jugar jugador videojuego parchís cartas diversión dado ficha tablero deporte niño partida ajedrez consola
+imaginación: fantasía creatividad imaginar crear idea soñar inventar mente ficción cuento creativo sueño visualizar
+observación: observar mirar atención detalle telescopio ver vigilancia científico fijarse contemplar lupa examinar análisis
+timidez: tímido vergüenza introvertido inseguridad sonrojarse retraimiento vergonzoso callado introversión pudor ansiedad rubor cortado
+ansiedad: estrés angustia nervios nervioso agobio preocupación miedo pánico inquietud estresado ansiolítico depresión respirar
+comunidad: vecino grupo sociedad club vecindario colectividad gente colectivo autónoma barrio pertenencia miembro escalera pueblo
+gesto: mueca mano señal ademán guiño saludo cara expresión mímica lenguaje corporal movimiento signo
+enciclopedia: diccionario libro wikipedia tomo volumen conocimiento saber biblioteca información consultar artículo cultura sabiduría
+espacio: universo astronauta cohete planeta galaxia nave estrella cosmos hueco vacío lugar nasa sitio espacial
+número: cifra matemáticas dígito contar cero cantidad uno suma teléfono lotería par infinito calcular circo
+caos: desorden anarquía confusión desastre orden lío desbarajuste descontrol revuelo destrucción follón jaleo alboroto

@@ -27,7 +27,7 @@
     return new Promise((ok) => { d.onclose = () => ok(d.returnValue === 'si'); });
   }
   const contar = (t) => preguntar(t, 'De acuerdo', false);
-  const calorDe = (puesto) => (puesto <= 1 ? 100 : Math.max(3, (1 - Math.log(puesto) / Math.log(9350)) * 100));
+  const calorDe = (puesto) => (puesto <= 1 ? 100 : Math.max(3, (1 - Math.log(puesto) / Math.log(11322)) * 100));
 
   async function pedir(accion, datos = {}) {
     try {
