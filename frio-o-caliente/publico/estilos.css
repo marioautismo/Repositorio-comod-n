@@ -69,7 +69,7 @@ h1 span:first-child{color:var(--frio)}h1 span:last-child{color:var(--ardiendo);p
 .entradilla{font-size:1.12rem;max-width:40ch}
 .nota{margin-bottom:14px;padding:13px 18px;border-radius:16px;background:rgba(255,107,87,.2);border:1px solid var(--ardiendo)}
 #f-entrar{padding:22px;display:grid;gap:16px}
-#f-entrar label{display:grid;gap:7px;font-weight:600;font-size:.97rem}
+#f-entrar label:not(.llave){display:grid;gap:7px;font-weight:600;font-size:.97rem}
 #f-entrar .ayuda{margin-top:-8px}
 .codigo{font:700 2.1rem/1 var(--dato);letter-spacing:.3em;text-align:center;padding-left:1.15em}
 .crear{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 6px 0 22px}
@@ -93,6 +93,13 @@ h1 span:first-child{color:var(--frio)}h1 span:last-child{color:var(--ardiendo);p
 .reloj{font:700 1.55rem/1 var(--dato);font-variant-numeric:tabular-nums;padding:8px 18px;border-radius:999px;background:var(--panel-2)}
 .reloj.poco{color:var(--boton-t);background:var(--templado)}
 .corte{text-align:center;padding:10px 16px;background:var(--templado);color:var(--boton-t);font-weight:600}
+.icono{flex:none;align-self:center;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(190,225,240,.1);color:var(--bruma);cursor:pointer}
+.icono:hover{color:var(--nieve)}
+.icono[aria-pressed=true]{color:#0C1B27;background:var(--nieve)}
+.icono svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icono .lleno{fill:currentColor}
+.icono[aria-pressed=true] .no,.icono[aria-pressed=false] .si{display:none}
+.icono + .icono{margin-left:-6px}
 #sala{flex:1;display:flex;flex-direction:column}
 .vista{display:none;width:100%;max-width:1280px;margin:0 auto;padding:clamp(14px,2.4vw,28px) clamp(12px,3vw,32px) 40px}
 body[data-fase=espera] [data-vista=espera]{display:grid}
@@ -173,8 +180,11 @@ fieldset .ayuda{margin-top:9px}
   .ranking{margin-top:12px}.ranking h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .ronda .palabras{gap:4px}.ronda .palabras li{min-height:39px}.ronda .palabras .p{font-size:1.16rem}.ronda .tu{padding:4px 9px}
   body.juega .mandos{order:9;margin-top:18px}.mandos .boton{flex:1 1 auto;padding-inline:.7em}
-  #b-yo,body[data-fase=ronda] .barra-der{display:none}
-  body[data-fase=ronda] .barra{grid-template-columns:minmax(0,1fr) auto}
+  #b-yo,body[data-fase=ronda] #salir{display:none}
+  .barra{grid-template-columns:minmax(0,1fr) auto auto;gap:9px}
+  body[data-fase=ronda] .sala-n{font-size:0}.barra-izq{gap:9px}#b-ronda{font-size:.97rem}
+  .barra .icono{width:38px;height:38px}.barra .icono + .icono{margin-left:-7px}
+  .barra .reloj{font-size:1.35rem;padding:8px 12px}
   .paso button{width:32px;height:36px}
 }
 @media(min-width:900px){

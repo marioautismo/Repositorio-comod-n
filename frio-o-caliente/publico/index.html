@@ -28,6 +28,7 @@
       <label>Tu apodo
         <input id="apodo" maxlength="18" autocomplete="off" aria-describedby="ayuda-apodo" required></label>
       <p class="ayuda" id="ayuda-apodo">Lo ve toda la sala. Mejor no pongas tu nombre completo.</p>
+      <label class="llave"><input type="checkbox" id="con-sonido"><i></i><span>Con sonido<small>Notas suaves y una música muy floja. Lo puedes quitar cuando quieras.</small></span></label>
       <button class="boton" type="submit">Entrar</button>
     </form>
     <form id="f-crear" class="crear">
@@ -52,7 +53,10 @@
   <header class="barra">
     <div class="barra-izq"><span class="sala-n">Sala <strong id="b-codigo"></strong></span><span id="b-ronda"></span></div>
     <div class="reloj" id="reloj" role="timer" hidden></div>
-    <div class="barra-der"><span id="b-yo"></span><button class="enlace" id="salir" type="button">Salir</button></div>
+    <div class="barra-der"><span id="b-yo"></span>
+      <button class="icono" id="b-efectos" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9.5v5h3.4l4.6 4V5.5l-4.6 4z"/><g class="si"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.7a7.5 7.5 0 0 1 0 10.6"/></g><path class="no" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+      <button class="icono" id="b-musica" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><circle class="lleno" cx="6.7" cy="17.5" r="2.5"/><circle class="lleno" cx="16.7" cy="15.5" r="2.5"/><path class="no" d="M3.5 3.5l17 17"/></svg></button>
+      <button class="enlace" id="salir" type="button">Salir</button></div>
   </header>
   <p class="corte" id="corte" role="status" hidden></p>
 
@@ -153,6 +157,7 @@
 </footer>
 
 <dialog id="dialogo"><form method="dialog"><p id="d-texto"></p><div class="botones"><button class="boton hueco mini" value="no" id="d-no">Cancelar</button><button class="boton mini" value="si" id="d-si"></button></div></form></dialog>
+<script src="sonidos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

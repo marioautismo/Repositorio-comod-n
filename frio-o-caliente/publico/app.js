@@ -48,6 +48,7 @@
   function notaInicio(t) { $('#nota-inicio').textContent = t; $('#nota-inicio').hidden = !t; }
   function alInicio(t = '') {
     fuente?.close(); fuente = null; sesion = null; S = null; volviendo = 0;
+    Sonido.ronda(false);
     cofre.poner('sesion', null);
     document.body.dataset.fase = 'inicio'; document.body.className = '';
     $('#inicio').hidden = false; $('#sala').hidden = true;
@@ -80,7 +81,7 @@
     const al = (t, fn) => f.addEventListener(t, (e) => { if (f === fuente) fn(JSON.parse(e.data)); });
     al('estado', (d) => { volviendo = 0; $('#corte').hidden = true; recibir(d); });
     al('jugada', jugada);
-    al('pista', (d) => { S.ronda.pistas = d.pistas; pintarPistas(); });
+    al('pista', (d) => { S.ronda.pistas = d.pistas; pintarPistas(); Sonido.suena('pista'); });
     al('reloj', (d) => { ponerFin(d.resta); });
     al('fuera', () => alInicio('Quien organiza te ha sacado de la sala.'));
     al('otra-pestana', () => { f.close(); fuente = null; $('#corte').textContent = 'Has abierto la sala en otra pestaña. Sigue jugando allí.'; $('#corte').hidden = false; });
@@ -121,6 +122,10 @@
     if (d.fase !== 'ronda') B.style.removeProperty('--h');
     const nuevaRonda = d.fase === 'ronda' && (antes?.fase !== 'ronda' || antes.n !== d.n);
     if (antes?.fase !== d.fase) scrollTo(0, 0);
+    Sonido.ronda(d.fase === 'ronda');
+    if (antes && nuevaRonda) Sonido.suena('inicio');
+    if (antes?.fase === 'ronda' && d.fase === 'resultado') Sonido.suena('finRonda');
+    if (antes?.fase === 'ronda' && d.fase === 'final') Sonido.suena('finPartida');
     if (nuevaRonda) {
       recientes = new Set();
       ultima = null; todas = false; filas.clear(); $('#ranking').replaceChildren(); $('#palabra').value = '';
@@ -136,23 +141,30 @@
     if (S?.fase !== 'ronda') return;
     const i = S.ronda.filas.findIndex((f) => f.id === d.fila.id);
     i < 0 ? S.ronda.filas.push(d.fila) : (S.ronda.filas[i] = d.fila);
+    let nuevaAjena = false;
     if (d.compartida) {
       const g = S.ronda.grupo; const k = g.findIndex((x) => x.palabra === d.compartida.palabra);
       if (k < 0) {
+        nuevaAjena = d.fila.id !== S.yo;
         g.push(d.compartida); recientes.add(d.compartida.palabra);
         setTimeout(() => recientes.delete(d.compartida.palabra), 2400);
       } else g[k] = d.compartida;
     }
     if (d.acierta) ponerFin(d.resta);
+    if (d.acierta && d.fila.id !== S.yo) Sonido.suena('otraAcierto');
+    else if (nuevaAjena && juntas().slice(0, 10).some((w) => w.palabra === d.compartida.palabra)) Sonido.suena(d.compartida.nivel === 'ardiendo' ? 'otraArdiendo' : 'otraCaliente');
     pintarRonda();
   }
 
   // ─── Reloj (con lo que queda, no con la hora de cada aparato) ───────────────
+  let segundo = 0;
   function ponerFin(resta) { fin = performance.now() + resta; tic(); }
   function tic() {
     if (S?.fase !== 'ronda') return;
     const r = Math.max(0, fin - performance.now());
     const n = $('#reloj'); n.hidden = false; n.textContent = mmss(Math.ceil(r / 1000) * 1000); n.classList.toggle('poco', r < 30500);
+    const s = Math.ceil(r / 1000);
+    if (s !== segundo) { if (s > 0 && s <= 10 && segundo === s + 1) Sonido.suena('segundo', s); segundo = s; }
   }
   setInterval(tic, 250);
 
@@ -244,6 +256,7 @@
     $('#aciertos').textContent = A.length === 1 ? `${A[0]} ya la ha adivinado` : `${A.length > 3 ? `${A.slice(0, 2).join(', ')} y ${A.length - 2} personas más` : `${A.slice(0, -1).join(', ')} y ${A.at(-1)}`} ya la han adivinado`;
     const mejor = Math.max(0, ...R.filas.map((f) => (f.acierto != null ? 100 : f.calor)));
     document.body.style.setProperty('--h', (mejor / 100).toFixed(2));
+    Sonido.calor(mejor / 100);
     pintarPistas();
     const hecha = S.mias.some((w) => w.nivel === 'acierto');
     $('#palabra').disabled = hecha; $('#f-palabra .boton').disabled = hecha;
@@ -277,9 +290,10 @@
     enviando = true;
     const r = await pedir('jugar', { palabra: t });
     enviando = false;
-    if (!r.ok) { ultima = { aviso: r.error }; pintarUltima(); c.select(); return; }
+    if (!r.ok) { Sonido.suena('nada'); ultima = { aviso: r.error }; pintarUltima(); c.select(); return; }
     c.value = '';
     const w = r.intento;
+    Sonido.suena(r.repetida ? 'nada' : w.nivel);
     ultima = { w, nota: r.acierta ? (r.primera ? 'Nadie la había adivinado antes' : '') : r.repetida ? 'Ya la habías probado' : r.privada ? 'No se enseña al grupo' : '' };
     if (S?.fase !== 'ronda') return;
     if (!r.repetida && !S.mias.some((x) => x.palabra === w.palabra)) { S.mias.push(w); recientes.add(w.palabra); setTimeout(() => recientes.delete(w.palabra), 1500); }
@@ -332,6 +346,18 @@
     if (!await preguntar(organiza ? '¿Salir? La sala se queda sin nadie que la organice.' : '¿Salir de la sala?', 'Salir')) return;
     await pedir('salir'); alInicio(); history.replaceState(null, '', location.pathname);
   });
+
+  // ─── Sonido ────────────────────────────────────────────────────────────────
+  Sonido.alCambiar((p) => {
+    for (const [id, k, n] of [['#b-efectos', 'efectos', 'los sonidos'], ['#b-musica', 'musica', 'la música']]) {
+      const b = $(id); b.setAttribute('aria-pressed', p[k]); b.title = `${p[k] ? 'Quitar' : 'Poner'} ${n}`; b.setAttribute('aria-label', n[0].toUpperCase() + n.slice(1));
+    }
+    $('#con-sonido').checked = p.efectos || p.musica;
+  });
+  const muestra = () => setTimeout(() => Sonido.suena('caliente'), 120); // para saber a qué volumen va a sonar
+  $('#con-sonido').addEventListener('change', (e) => { const si = e.target.checked; Sonido.cambiar('musica', si); Sonido.cambiar('efectos', si); if (si) muestra(); });
+  $('#b-efectos').addEventListener('click', () => { const si = !Sonido.pref.efectos; Sonido.cambiar('efectos', si); if (si) muestra(); });
+  $('#b-musica').addEventListener('click', () => Sonido.cambiar('musica', !Sonido.pref.musica));
 
   // ─── Arranque ──────────────────────────────────────────────────────────────
   const pedida = new URLSearchParams(location.search).get('sala');
