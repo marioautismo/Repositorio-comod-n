@@ -123,9 +123,8 @@
     if (antes?.fase !== d.fase) scrollTo(0, 0);
     if (nuevaRonda) {
       recientes = new Set();
-      $('#ultima').textContent = ''; $('#palabra').value = '';
+      ultima = null; todas = false; filas.clear(); $('#ranking').replaceChildren(); $('#palabra').value = '';
       $('#ver-secreta').textContent = 'Ver la palabra';
-      verPanel('grupo');
       if (yo.participa && matchMedia('(min-width:900px)').matches) setTimeout(() => $('#palabra').focus(), 50);
     }
     if (d.fase === 'espera') pintarEspera();
@@ -142,7 +141,6 @@
       if (k < 0) {
         g.push(d.compartida); recientes.add(d.compartida.palabra);
         setTimeout(() => recientes.delete(d.compartida.palabra), 2400);
-        if ($('#columnas').dataset.panel !== 'grupo') $('[data-panel=grupo][role=tab]').classList.add('nueva');
       } else g[k] = d.compartida;
     }
     if (d.acierta) ponerFin(d.resta);
@@ -201,86 +199,91 @@
   });
 
   // ─── Ronda ─────────────────────────────────────────────────────────────────
-  function filaPalabra(w, extra) {
-    const li = el('li', `${w.nivel}${recientes.has(w.palabra) && extra ? ' recien' : ''}`, el('span', 'p', w.palabra),
-      extra ? el('span', 'q', extra) : null,
-      el('span', 'n', NIVEL[w.nivel], w.nivel === 'acierto' ? null : el('small', '', `n.º ${num(w.puesto)}`)));
-    li.style.setProperty('--w', `${calorDe(w.puesto)}%`);
-    return li;
+  let ultima = null;      // lo último que ha escrito esta persona: { w, nota } o { aviso }
+  let todas = false;
+  const filas = new Map(); // palabra → su fila, para que se muevan en vez de redibujarse
+
+  /** Junta las palabras del grupo con las tuyas, de más a menos cercana. */
+  function juntas() {
+    const m = new Map(S.ronda.grupo.map((w) => [w.palabra, w]));
+    for (const w of S.mias) if (!m.has(w.palabra)) m.set(w.palabra, { ...w, de: [S.yo] });
+    return [...m.values()].sort((a, b) => a.puesto - b.puesto || a.palabra.localeCompare(b.palabra));
   }
-  const orden = (a, b) => (a.orden || 999) - (b.orden || 999) || (a.mejor ?? 1e6) - (b.mejor ?? 1e6);
+  function quienes(de) {
+    const otras = de.filter((i) => i !== S.yo);
+    const t = otras.length > 2 ? `${nombre(otras[0])} y ${otras.length - 1} más` : otras.map(nombre).join(', ');
+    return el('span', 'q', t ? el('span', '', t) : null, de.includes(S.yo) ? el('b', 'tu', 'tú') : null);
+  }
   function pintarRonda() {
     const R = S.ronda; const yo = persona(S.yo);
-    const grupo = [...R.grupo].sort((a, b) => a.puesto - b.puesto);
-    $('#grupo').replaceChildren(...grupo.map((w) => filaPalabra(w, w.de.length > 3 ? `${w.de.slice(0, 2).map(nombre).join(', ')} y ${w.de.length - 2} más` : w.de.map(nombre).join(', '))));
-    $('#n-grupo').textContent = grupo.length;
-    $('#v-grupo').hidden = grupo.length > 0;
-    $('#v-grupo').textContent = S.config.compartir === 'nada' ? 'En esta partida las palabras se ven al acabar la ronda.' : `Cuando alguien escriba una palabra ${S.config.compartir === 'templado' ? 'templada, ' : ''}caliente o ardiendo, la veréis aquí.`;
-    const mias = [...S.mias].sort((a, b) => a.puesto - b.puesto);
-    $('#mias').replaceChildren(...mias.map((w) => filaPalabra(w)));
-    $('#n-mias').textContent = mias.length; $('#v-mias').hidden = mias.length > 0;
-    const filas = R.filas.filter((f) => persona(f.id)).sort(orden);
-    $('#personas').replaceChildren(...filas.map((f) => {
-      const p = persona(f.id);
-      const d = f.acierto != null ? el('span', 'd acierto', 'adivinada', el('small', '', `en ${mmss(f.acierto)}`))
-        : f.mejor == null ? el('span', 'd', el('small', '', 'sin palabras aún'))
-          : el('span', `d ${f.nivel}`, NIVEL[f.nivel], el('small', '', f.intentos === 1 ? '1 palabra' : `${f.intentos} palabras`));
-      return el('li', `${f.id === S.yo ? 'yo ' : ''}${p.conectada ? '' : 'lejos'}`, ini(p), el('span', 'quien', p.nombre), d);
-    }));
-    pintarTermo(filas);
+    const lista = juntas(); const ver = todas ? lista : lista.slice(0, 10); const ol = $('#ranking');
+    const antes = new Map([...filas].map(([p, n]) => [p, n.offsetTop]));
+    const vivas = new Set(ver.map((w) => w.palabra));
+    for (const [p, n] of filas) if (!vivas.has(p)) { n.remove(); filas.delete(p); }
+    ver.forEach((w, i) => {
+      let n = filas.get(w.palabra);
+      if (!n) { n = el('li'); filas.set(w.palabra, n); }
+      n.className = `${w.nivel}${recientes.has(w.palabra) ? ' recien' : ''}${ultima?.w?.palabra === w.palabra ? ' esta' : ''}`;
+      n.style.setProperty('--w', `${calorDe(w.puesto)}%`);
+      const num1 = el('span', 'n', num(w.puesto)); num1.title = NIVEL[w.nivel]; num1.setAttribute('aria-label', `puesto ${w.puesto}, ${NIVEL[w.nivel]}`);
+      n.replaceChildren(el('span', 'p', w.palabra), quienes(w.de), num1);
+      if (ol.children[i] !== n) ol.insertBefore(n, ol.children[i] ?? null);
+    });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const [p, n] of filas) {
+      const d = antes.has(p) ? antes.get(p) - n.offsetTop : 0;
+      if (d) n.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    $('#vacio').hidden = lista.length > 0;
+    $('#vacio').textContent = S.config.compartir === 'nada' ? 'En esta partida las palabras de los demás se ven al acabar la ronda.' : yo.participa ? 'Empieza por cualquier palabra. Aquí saldrán las tuyas y las del grupo que se acerquen.' : 'Aquí saldrán las palabras del grupo que se acerquen.';
+    $('#ver-todas').hidden = lista.length <= 10;
+    $('#ver-todas').textContent = todas ? 'Ver solo las 10 primeras' : `Ver las ${lista.length} palabras`;
+    $('#t-ranking').textContent = todas && lista.length > 10 ? 'Todas las palabras' : 'Las 10 más cercanas';
+    pintarUltima();
+    const A = R.filas.filter((f) => f.acierto != null && f.id !== S.yo && persona(f.id)).sort((a, b) => a.orden - b.orden).map((f) => nombre(f.id));
+    $('#aciertos').hidden = !A.length;
+    $('#aciertos').textContent = A.length === 1 ? `${A[0]} ya la ha adivinado` : `${A.length > 3 ? `${A.slice(0, 2).join(', ')} y ${A.length - 2} personas más` : `${A.slice(0, -1).join(', ')} y ${A.at(-1)}`} ya la han adivinado`;
+    const mejor = Math.max(0, ...R.filas.map((f) => (f.acierto != null ? 100 : f.calor)));
+    document.body.style.setProperty('--h', (mejor / 100).toFixed(2));
     pintarPistas();
-    const hecha = mias.some((w) => w.nivel === 'acierto');
+    const hecha = S.mias.some((w) => w.nivel === 'acierto');
     $('#palabra').disabled = hecha; $('#f-palabra .boton').disabled = hecha;
     if (yo.participa) $('#palabra').placeholder = hecha ? 'Ya la tienes' : 'Escribe una palabra';
   }
-  const puntos = new Map();
-  function pintarTermo(filas) {
-    const caja = $('#puntos'); const ancho = caja.clientWidth || 300; const movil = innerWidth < 900;
-    const lado = parseFloat(getComputedStyle($('#termo')).getPropertyValue('--lado')); const hueco = lado + 1; const alto = lado + 3; const ocupado = []; const vivos = new Set();
-    for (const f of [...filas].filter((x) => x.mejor != null).sort((a, b) => b.calor - a.calor)) {
-      const p = persona(f.id); const c = f.acierto != null ? 100 : f.calor; const x = (c / 100) * ancho;
-      let piso = ocupado.findIndex((u) => u - x >= hueco);
-      if (piso < 0) piso = ocupado.length < (movil ? 3 : 4) ? ocupado.length : ocupado.indexOf(Math.max(...ocupado)); // con mucha gente se solapan
-      ocupado[piso] = x; vivos.add(f.id);
-      let n = puntos.get(f.id);
-      if (!n) { n = ini(p); n.title = p.nombre; puntos.set(f.id, n); }
-      if (n.parentNode !== caja) caja.append(n);
-      n.classList.toggle('yo', f.id === S.yo);
-      n.style.left = `${c}%`; n.style.bottom = `${6 + piso * alto}px`;
-    }
-    for (const [id, n] of puntos) if (!vivos.has(id)) { n.remove(); puntos.delete(id); }
-    const mejor = Math.max(0, ...filas.map((f) => (f.acierto != null ? 100 : f.mejor == null ? 0 : f.calor)));
-    $('#mercurio').style.setProperty('--hasta', `${mejor && mejor < 100 ? `calc(${mejor}% + ${lado / 2 - (mejor / 100) * lado}px)` : `${mejor}%`}`);
-    document.body.style.setProperty('--h', (mejor / 100).toFixed(2));
-    caja.style.setProperty('--pisos', Math.max(1, ocupado.length));
+  function pintarUltima() {
+    const U = $('#ultima');
+    if (!ultima && S.mias.length) ultima = { w: S.mias.at(-1) }; // al recargar la página
+    const clave = JSON.stringify(ultima);
+    if (U.dataset.clave === clave) return;
+    U.dataset.clave = clave;
+    if (!ultima) return U.replaceChildren();
+    if (ultima.aviso) return U.replaceChildren(el('p', 'aviso', ultima.aviso));
+    const { w, nota } = ultima; const ok = w.nivel === 'acierto';
+    const f = el('div', `fila ${w.nivel}`, el('span', 'p', w.palabra), el('span', 'l', ok ? '¡es esa!' : NIVEL[w.nivel]), el('span', 'n', num(w.puesto)));
+    f.style.setProperty('--w', `${calorDe(w.puesto)}%`);
+    U.replaceChildren(el('p', 'r', 'Tu última palabra', nota ? el('small', '', nota) : null), f);
   }
-  addEventListener('resize', () => S?.fase === 'ronda' && pintarTermo(S.ronda.filas));
+  $('#ver-todas').addEventListener('click', () => { todas = !todas; pintarRonda(); });
   function pintarPistas() {
     const ul = $('#pistas'); const P = S.ronda.pistas;
     if (ul.children.length > P.length) ul.replaceChildren();
     for (const t of P.slice(ul.children.length)) ul.append(el('li', '', t));
   }
-  function verPanel(p) {
-    $('#columnas').dataset.panel = p;
-    for (const b of document.querySelectorAll('[role=tab]')) { const si = b.dataset.panel === p; b.setAttribute('aria-selected', si); if (si) b.classList.remove('nueva'); }
-  }
-  document.querySelectorAll('[role=tab]').forEach((b) => b.addEventListener('click', () => verPanel(b.dataset.panel)));
 
   let enviando = false;
   $('#f-palabra').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const c = $('#palabra'); const t = c.value.trim(); const U = $('#ultima');
+    const c = $('#palabra'); const t = c.value.trim(); 
     if (!t || enviando) return;
     enviando = true;
     const r = await pedir('jugar', { palabra: t });
     enviando = false;
-    if (!r.ok) { U.replaceChildren(r.error); c.select(); return; }
+    if (!r.ok) { ultima = { aviso: r.error }; pintarUltima(); c.select(); return; }
     c.value = '';
     const w = r.intento;
-    U.className = `ultima solo-juega ${w.nivel}`;
-    const nota = r.acierta ? (r.primera ? 'Nadie la había adivinado antes que tú.' : 'La has adivinado.') : r.repetida ? 'Ya la habías probado.' : r.privada ? 'Esta no se enseña al grupo.' : '';
-    U.replaceChildren(el('span', 'p', w.palabra), el('span', 'l', r.acierta ? '¡es esa!' : NIVEL[w.nivel]), ...(nota ? [el('small', '', nota)] : []));
-    if (!r.repetida && S?.fase === 'ronda') { S.mias.push(w); pintarRonda(); }
+    ultima = { w, nota: r.acierta ? (r.primera ? 'Nadie la había adivinado antes' : '') : r.repetida ? 'Ya la habías probado' : r.privada ? 'No se enseña al grupo' : '' };
+    if (S?.fase !== 'ronda') return;
+    if (!r.repetida && !S.mias.some((x) => x.palabra === w.palabra)) { S.mias.push(w); recientes.add(w.palabra); setTimeout(() => recientes.delete(w.palabra), 1500); }
+    pintarRonda();
     if (!r.acierta) c.focus();
   });
 
